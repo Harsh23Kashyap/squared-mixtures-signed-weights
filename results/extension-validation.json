@@ -1,0 +1,254 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension/results.json": "5f113ba1d238215aa6ccf52ca2d12bfbf3e2f69971484fc30aaae9b138ec9328",
+  "results/extension/progress.jsonl": "03383bbadf3bc480bea3448cf0530fc03e18e8be7532607c22e36170f356fbdf",
+  "results/extension/summary.json": "f9c57e575bac0ed1ee5382c2780b6726ff2fea0699b5b92611066c1c7ab2b9b8"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "data_seeds field is 1000 to 1011",
+   "ok": true,
+   "detail": "[1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011]"
+  },
+  {
+   "name": "48 runs",
+   "ok": true,
+   "detail": "48 runs"
+  },
+  {
+   "name": "run order is seed-major, model order MPC, MPC2, NPC2, NPC2w",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "each (seed, model) appears exactly once",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "model_seed equals data_seed in every run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "K = 4, rings, 260 parameters in every run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "every log-likelihood finite",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "epochs between 1 and the 400 cap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "non-negative weight counts are 0 for MPC and MPC2, within 0 to 4 for signed models",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "results.json rows equal progress.jsonl rows in order",
+   "ok": true,
+   "detail": "48 progress rows"
+  },
+  {
+   "name": "draws complete 12 of 12",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "R recomputed",
+   "ok": true,
+   "detail": "-0.746840310757 vs -0.746840310757"
+  },
+  {
+   "name": "R 95% bootstrap interval recomputed",
+   "ok": true,
+   "detail": "[-1.227461826985235, -0.28000818110904224] vs [-1.227461826985235, -0.28000818110904224]"
+  },
+  {
+   "name": "bootstrap settings 10000 resamples, seed 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "NPC2 minus MPC2 gap recomputed",
+   "ok": true,
+   "detail": "0.052007323778"
+  },
+  {
+   "name": "inconclusive flag follows the sealed rule",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "target flag recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mean test LL per model",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "SD test LL per model (ddof 1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity R x gap = mean(NPC2w) minus mean(MPC2)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity paired mean NPC2w minus MPC2 equals difference of means",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "NPC2w minus MPC2 mean and positive draws",
+   "ok": true,
+   "detail": "positive 2 of 12"
+  },
+  {
+   "name": "NPC2 minus NPC2w mean and positive draws",
+   "ok": true,
+   "detail": "positive 11 of 12"
+  },
+  {
+   "name": "NPC2w negative weights per draw",
+   "ok": true,
+   "detail": "[1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0]"
+  },
+  {
+   "name": "NPC2w draws with zero negative weights",
+   "ok": true,
+   "detail": "4 of 12; collapse rule needs more than 6"
+  },
+  {
+   "name": "paper ordering draws",
+   "ok": true,
+   "detail": "11 of 12"
+  },
+  {
+   "name": "runs at 400-epoch cap",
+   "ok": true,
+   "detail": "8 of 48"
+  },
+  {
+   "name": "seconds total",
+   "ok": true,
+   "detail": "212.07"
+  },
+  {
+   "name": "sealed files match results/freeze.json hashes",
+   "ok": true,
+   "detail": "7 files"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two runs",
+   "rejected": true,
+   "failed_checks": [
+    "run order is seed-major, model order MPC, MPC2, NPC2, NPC2w",
+    "results.json rows equal progress.jsonl rows in order"
+   ]
+  },
+  {
+   "name": "change one test score by 0.01 nats",
+   "rejected": true,
+   "failed_checks": [
+    "results.json rows equal progress.jsonl rows in order",
+    "R recomputed",
+    "R 95% bootstrap interval recomputed",
+    "mean test LL per model",
+    "SD test LL per model (ddof 1)",
+    "NPC2w minus MPC2 mean and positive draws",
+    "NPC2 minus NPC2w mean and positive draws"
+   ]
+  },
+  {
+   "name": "move one run to an unseen seed",
+   "rejected": true,
+   "failed_checks": [
+    "run order is seed-major, model order MPC, MPC2, NPC2, NPC2w",
+    "results.json rows equal progress.jsonl rows in order",
+    "draws complete 12 of 12",
+    "R recomputed",
+    "R 95% bootstrap interval recomputed",
+    "NPC2 minus MPC2 gap recomputed",
+    "mean test LL per model",
+    "SD test LL per model (ddof 1)",
+    "NPC2w minus MPC2 mean and positive draws",
+    "NPC2 minus NPC2w mean and positive draws",
+    "NPC2w negative weights per draw",
+    "paper ordering draws"
+   ]
+  },
+  {
+   "name": "flip MPC2 and NPC2w labels in one draw",
+   "rejected": true,
+   "failed_checks": [
+    "run order is seed-major, model order MPC, MPC2, NPC2, NPC2w",
+    "non-negative weight counts are 0 for MPC and MPC2, within 0 to 4 for signed models",
+    "results.json rows equal progress.jsonl rows in order",
+    "R recomputed",
+    "R 95% bootstrap interval recomputed",
+    "NPC2 minus MPC2 gap recomputed",
+    "mean test LL per model",
+    "SD test LL per model (ddof 1)",
+    "NPC2w minus MPC2 mean and positive draws",
+    "NPC2 minus NPC2w mean and positive draws",
+    "NPC2w negative weights per draw",
+    "NPC2w draws with zero negative weights"
+   ]
+  },
+  {
+   "name": "drop one run",
+   "rejected": true,
+   "failed_checks": [
+    "48 runs",
+    "run order is seed-major, model order MPC, MPC2, NPC2, NPC2w",
+    "each (seed, model) appears exactly once",
+    "results.json rows equal progress.jsonl rows in order",
+    "draws complete 12 of 12",
+    "R recomputed",
+    "R 95% bootstrap interval recomputed",
+    "NPC2 minus MPC2 gap recomputed",
+    "mean test LL per model",
+    "SD test LL per model (ddof 1)",
+    "NPC2w minus MPC2 mean and positive draws",
+    "NPC2 minus NPC2w mean and positive draws",
+    "NPC2w negative weights per draw",
+    "paper ordering draws",
+    "seconds total"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": -0.7468403107566367,
+  "R_ci95": [
+   -1.227461826985235,
+   -0.28000818110904224
+  ],
+  "gap_NPC2_minus_MPC2": 0.05200732377777517,
+  "inconclusive": true,
+  "draws_complete": 12,
+  "mean_test_ll": {
+   "MPC": -1.9927645230795692,
+   "MPC2": -1.9118690367144204,
+   "NPC2": -1.8598617129366453,
+   "NPC2w": -1.950710202566235
+  }
+ },
+ "not_checked": "models are not retrained; per-run normalization is covered by the unit tests, per PROTOCOL.md Validation scope"
+}

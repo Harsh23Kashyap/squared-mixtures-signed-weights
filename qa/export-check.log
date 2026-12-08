@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/squared-mixtures-draw-1000-NPC2w-vs-MPC2.json"
+exit 0
+export check PASS
+

@@ -1,0 +1,43 @@
+{
+ "label": "clean rerun",
+ "environment": "existing locked venv environment/.venv (uv.lock, no rebuild); python -B, PYTHONDONTWRITEBYTECODE=1, PYTHONNOUSERSITE=1, PYTHONPYCACHEPREFIX, XDG_CACHE_HOME and TORCH_HOME set to an empty temp folder",
+ "commands": [
+  "cd toolkit && python3 -m prt heavy -- python3 <pkg>/scripts/rerun_clean.py",
+  "<pkg>/environment/.venv/bin/python -B validate/compare_rerun.py"
+ ],
+ "methods_rerun": [
+  "MPC",
+  "MPC2",
+  "NPC2",
+  "NPC2w"
+ ],
+ "rerun_dir": "results/rerun/extension",
+ "compared": [
+  "runs[*].model",
+  "runs[*].K",
+  "runs[*].dataset",
+  "runs[*].data_seed",
+  "runs[*].model_seed",
+  "runs[*].n_params",
+  "runs[*].epochs",
+  "runs[*].n_negative_weights",
+  "runs[*].test_ll",
+  "runs[*].valid_ll",
+  "primary.R"
+ ],
+ "excluded_fields": [
+  "runs[*].seconds"
+ ],
+ "tolerances": {
+  "runs[*].test_ll": 1e-06,
+  "runs[*].valid_ll": 1e-06,
+  "primary.R": 1e-06,
+  "integer and label fields": "exact"
+ },
+ "max_test_ll_abs_diff": 0.0,
+ "R_first": -0.7468403107566367,
+ "R_rerun": -0.7468403107566367,
+ "R_abs_diff": 0.0,
+ "matched": true,
+ "differences": []
+}

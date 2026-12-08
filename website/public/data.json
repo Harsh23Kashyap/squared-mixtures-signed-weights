@@ -1,0 +1,568 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On rings with K = 4 and 260 parameters per model, over 12 of 12 data draws, the result is inconclusive: the mean NPC\u00b2 minus MPC\u00b2 gap was 0.052 nats, under the 0.1-nat floor set before the run.",
+   "display_values": [
+    "4",
+    "260",
+    "12",
+    "12",
+    "0.052",
+    "0.1"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "R, the fraction of the MPC\u00b2 to NPC\u00b2 gap recovered by NPC\u00b2-w, was -0.747 with a 95% bootstrap interval of [-1.227, -0.280].",
+   "display_values": [
+    "-0.747",
+    "95",
+    "-1.227",
+    "-0.280"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Mean test log-likelihood: MPC -1.993, MPC\u00b2 -1.912, NPC\u00b2 -1.860, NPC\u00b2-w -1.951.",
+   "display_values": [
+    "-1.993",
+    "-1.912",
+    "-1.860",
+    "-1.951"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "NPC\u00b2-w minus MPC\u00b2 was -0.039 nats, 95% interval [-0.068, -0.013]; NPC\u00b2-w beat MPC\u00b2 in 2 of 12 draws.",
+   "display_values": [
+    "-0.039",
+    "95",
+    "-0.068",
+    "-0.013",
+    "2",
+    "12"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "NPC\u00b2 beat NPC\u00b2-w in 11 of 12 draws by a mean 0.091 nats.",
+   "display_values": [
+    "11",
+    "12",
+    "0.091"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The paper's ordering NPC\u00b2 > MPC\u00b2 > MPC held in 11 of 12 draws.",
+   "display_values": [
+    "11",
+    "12"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "NPC\u00b2-w ended with 0 negative weights in 4 of 12 draws.",
+   "display_values": [
+    "0",
+    "4",
+    "12"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "8 of 48 runs hit the 400-epoch cap.",
+   "display_values": [
+    "8",
+    "48",
+    "400"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "A separate validator passed 29 of 29 checks and rejected 5 of 5 planted corruptions.",
+   "display_values": [
+    "29",
+    "29",
+    "5",
+    "5"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "A clean rerun of all 48 runs matched with 0 differences.",
+   "display_values": [
+    "48",
+    "0"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "The authors' code was not run; the models are a separate reimplementation.",
+   "display_values": []
+  }
+ ],
+ "setting": {
+  "dataset": "rings",
+  "K": 4,
+  "n_params": 260,
+  "epoch_cap": 400
+ },
+ "draws": [
+  {
+   "data_seed": 1000,
+   "models": {
+    "MPC": {
+     "test_ll": -1.9641383355728135,
+     "valid_ll": -1.996995644306446,
+     "epochs": 374,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "MPC2": {
+     "test_ll": -1.8896532129615888,
+     "valid_ll": -1.9256053554511179,
+     "epochs": 279,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "NPC2": {
+     "test_ll": -1.8398017189121636,
+     "valid_ll": -1.8834420164362027,
+     "epochs": 115,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "NPC2w": {
+     "test_ll": -1.8879056875237352,
+     "valid_ll": -1.9173879816958905,
+     "epochs": 381,
+     "n_negative_weights": 1,
+     "n_params": 260,
+     "at_cap": false
+    }
+   }
+  },
+  {
+   "data_seed": 1001,
+   "models": {
+    "MPC": {
+     "test_ll": -1.9787291360184507,
+     "valid_ll": -1.9739159236907549,
+     "epochs": 356,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "MPC2": {
+     "test_ll": -1.9181717109794214,
+     "valid_ll": -1.9187622782885259,
+     "epochs": 298,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "NPC2": {
+     "test_ll": -1.8685368610485307,
+     "valid_ll": -1.8735221817374814,
+     "epochs": 132,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "NPC2w": {
+     "test_ll": -1.932720071207073,
+     "valid_ll": -1.908155465663513,
+     "epochs": 400,
+     "n_negative_weights": 1,
+     "n_params": 260,
+     "at_cap": true
+    }
+   }
+  },
+  {
+   "data_seed": 1002,
+   "models": {
+    "MPC": {
+     "test_ll": -2.0149031666155333,
+     "valid_ll": -1.9987953802544194,
+     "epochs": 337,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "MPC2": {
+     "test_ll": -1.947610812040703,
+     "valid_ll": -1.9320864743441089,
+     "epochs": 400,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": true
+    },
+    "NPC2": {
+     "test_ll": -1.8598750792623677,
+     "valid_ll": -1.8659664874191777,
+     "epochs": 191,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "NPC2w": {
+     "test_ll": -2.0005759634243727,
+     "valid_ll": -2.0007893939885397,
+     "epochs": 137,
+     "n_negative_weights": 1,
+     "n_params": 260,
+     "at_cap": false
+    }
+   }
+  },
+  {
+   "data_seed": 1003,
+   "models": {
+    "MPC": {
+     "test_ll": -1.98275554220019,
+     "valid_ll": -1.9932671735535326,
+     "epochs": 400,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": true
+    },
+    "MPC2": {
+     "test_ll": -1.897423972515428,
+     "valid_ll": -1.9055706470629843,
+     "epochs": 307,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "NPC2": {
+     "test_ll": -1.8378295110773484,
+     "valid_ll": -1.8408426010222232,
+     "epochs": 164,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "NPC2w": {
+     "test_ll": -1.9144839290363276,
+     "valid_ll": -1.8983917773912484,
+     "epochs": 400,
+     "n_negative_weights": 1,
+     "n_params": 260,
+     "at_cap": true
+    }
+   }
+  },
+  {
+   "data_seed": 1004,
+   "models": {
+    "MPC": {
+     "test_ll": -1.9942063592580235,
+     "valid_ll": -1.9910350432801052,
+     "epochs": 260,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "MPC2": {
+     "test_ll": -1.9100591932469284,
+     "valid_ll": -1.8983405456430438,
+     "epochs": 259,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "NPC2": {
+     "test_ll": -1.8575731898771817,
+     "valid_ll": -1.8383897497860195,
+     "epochs": 93,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "NPC2w": {
+     "test_ll": -1.9886245055808585,
+     "valid_ll": -1.9660004592442726,
+     "epochs": 189,
+     "n_negative_weights": 1,
+     "n_params": 260,
+     "at_cap": false
+    }
+   }
+  },
+  {
+   "data_seed": 1005,
+   "models": {
+    "MPC": {
+     "test_ll": -2.027035848549915,
+     "valid_ll": -2.0786866620030233,
+     "epochs": 289,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "MPC2": {
+     "test_ll": -1.9216257767099505,
+     "valid_ll": -1.950655586835313,
+     "epochs": 400,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": true
+    },
+    "NPC2": {
+     "test_ll": -1.839284238118948,
+     "valid_ll": -1.8896761133980693,
+     "epochs": 72,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "NPC2w": {
+     "test_ll": -2.071115022166078,
+     "valid_ll": -2.1115320868247913,
+     "epochs": 153,
+     "n_negative_weights": 1,
+     "n_params": 260,
+     "at_cap": false
+    }
+   }
+  },
+  {
+   "data_seed": 1006,
+   "models": {
+    "MPC": {
+     "test_ll": -1.969622242832211,
+     "valid_ll": -2.027821157645759,
+     "epochs": 242,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "MPC2": {
+     "test_ll": -1.8920339455107673,
+     "valid_ll": -1.9621117852210281,
+     "epochs": 242,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "NPC2": {
+     "test_ll": -1.8403025358341853,
+     "valid_ll": -1.906436303722811,
+     "epochs": 114,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "NPC2w": {
+     "test_ll": -1.8909671236540688,
+     "valid_ll": -1.9619369554553736,
+     "epochs": 250,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    }
+   }
+  },
+  {
+   "data_seed": 1007,
+   "models": {
+    "MPC": {
+     "test_ll": -1.9902478763736908,
+     "valid_ll": -1.9913718516155519,
+     "epochs": 335,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "MPC2": {
+     "test_ll": -1.9188606281110552,
+     "valid_ll": -1.9199214470963826,
+     "epochs": 292,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "NPC2": {
+     "test_ll": -1.8794163137245072,
+     "valid_ll": -1.8740261968228107,
+     "epochs": 113,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "NPC2w": {
+     "test_ll": -1.919474384720987,
+     "valid_ll": -1.9204637668371962,
+     "epochs": 291,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    }
+   }
+  },
+  {
+   "data_seed": 1008,
+   "models": {
+    "MPC": {
+     "test_ll": -1.9951630964168738,
+     "valid_ll": -1.9804296913190773,
+     "epochs": 305,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "MPC2": {
+     "test_ll": -1.917309316373407,
+     "valid_ll": -1.8868140998021619,
+     "epochs": 352,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "NPC2": {
+     "test_ll": -1.8681694596391913,
+     "valid_ll": -1.8417660069907298,
+     "epochs": 91,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "NPC2w": {
+     "test_ll": -1.9501300424152286,
+     "valid_ll": -1.9072762277848097,
+     "epochs": 400,
+     "n_negative_weights": 1,
+     "n_params": 260,
+     "at_cap": true
+    }
+   }
+  },
+  {
+   "data_seed": 1009,
+   "models": {
+    "MPC": {
+     "test_ll": -2.0295892724711275,
+     "valid_ll": -1.9725338470906868,
+     "epochs": 331,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "MPC2": {
+     "test_ll": -1.9206982912949537,
+     "valid_ll": -1.888844548377034,
+     "epochs": 400,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": true
+    },
+    "NPC2": {
+     "test_ll": -1.8587269724468687,
+     "valid_ll": -1.8071593019540324,
+     "epochs": 112,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "NPC2w": {
+     "test_ll": -2.03949763838506,
+     "valid_ll": -1.9812729419987725,
+     "epochs": 80,
+     "n_negative_weights": 1,
+     "n_params": 260,
+     "at_cap": false
+    }
+   }
+  },
+  {
+   "data_seed": 1010,
+   "models": {
+    "MPC": {
+     "test_ll": -2.000781582414375,
+     "valid_ll": -2.0168303325309966,
+     "epochs": 327,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "MPC2": {
+     "test_ll": -1.9210544575060948,
+     "valid_ll": -1.9119555785161861,
+     "epochs": 400,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": true
+    },
+    "NPC2": {
+     "test_ll": -1.8642408857874677,
+     "valid_ll": -1.8417217776025987,
+     "epochs": 81,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "NPC2w": {
+     "test_ll": -1.9212702367334118,
+     "valid_ll": -1.9117556192707803,
+     "epochs": 389,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    }
+   }
+  },
+  {
+   "data_seed": 1011,
+   "models": {
+    "MPC": {
+     "test_ll": -1.966001818231625,
+     "valid_ll": -1.9559919563199242,
+     "epochs": 309,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "MPC2": {
+     "test_ll": -1.887927123322746,
+     "valid_ll": -1.8872278943434613,
+     "epochs": 274,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "NPC2": {
+     "test_ll": -1.9045837895109816,
+     "valid_ll": -1.894957007852604,
+     "epochs": 118,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    },
+    "NPC2w": {
+     "test_ll": -1.8917578259476195,
+     "valid_ll": -1.886001168890261,
+     "epochs": 263,
+     "n_negative_weights": 0,
+     "n_params": 260,
+     "at_cap": false
+    }
+   }
+  }
+ ],
+ "mean_test_ll": {
+  "MPC": -1.9927645230795692,
+  "MPC2": -1.9118690367144204,
+  "NPC2": -1.8598617129366453,
+  "NPC2w": -1.950710202566235
+ },
+ "results_sha256": "5f113ba1d238215aa6ccf52ca2d12bfbf3e2f69971484fc30aaae9b138ec9328",
+ "data_sha256": "c4e75defa188a13ac772abd91bbe329ce8d871817e205d9a299b15435f98f4f2"
+}

@@ -1,0 +1,156 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On rings with K = 4 and 260 parameters per model, over 12 of 12 data draws, the result is inconclusive: the mean NPC² minus MPC² gap was 0.052 nats, under the 0.1-nat floor set before the run.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/primary/gap_NPC2_minus_MPC2",
+    "results/extension/summary.json#/primary/inconclusive",
+    "results/extension/summary.json#/draws_complete",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "4",
+    "260",
+    "12",
+    "12",
+    "0.052",
+    "0.1"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "R, the fraction of the MPC² to NPC² gap recovered by NPC²-w, was -0.747 with a 95% bootstrap interval of [-1.227, -0.280].",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/primary/R",
+    "results/extension/summary.json#/primary/R_ci95"
+   ],
+   "display_values": [
+    "-0.747",
+    "95",
+    "-1.227",
+    "-0.280"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Mean test log-likelihood: MPC -1.993, MPC² -1.912, NPC² -1.860, NPC²-w -1.951.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/mean_test_ll"
+   ],
+   "display_values": [
+    "-1.993",
+    "-1.912",
+    "-1.860",
+    "-1.951"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "NPC²-w minus MPC² was -0.039 nats, 95% interval [-0.068, -0.013]; NPC²-w beat MPC² in 2 of 12 draws.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/NPC2w_minus_MPC2"
+   ],
+   "display_values": [
+    "-0.039",
+    "95",
+    "-0.068",
+    "-0.013",
+    "2",
+    "12"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "NPC² beat NPC²-w in 11 of 12 draws by a mean 0.091 nats.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/NPC2_minus_NPC2w"
+   ],
+   "display_values": [
+    "11",
+    "12",
+    "0.091"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The paper's ordering NPC² > MPC² > MPC held in 11 of 12 draws.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/paper_ordering_draws"
+   ],
+   "display_values": [
+    "11",
+    "12"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "NPC²-w ended with 0 negative weights in 4 of 12 draws.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/NPC2w_draws_with_zero_negative_weights"
+   ],
+   "display_values": [
+    "0",
+    "4",
+    "12"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "8 of 48 runs hit the 400-epoch cap.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/runs_at_400_epoch_cap"
+   ],
+   "display_values": [
+    "8",
+    "48",
+    "400"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "A separate validator passed 29 of 29 checks and rejected 5 of 5 planted corruptions.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/passed"
+   ],
+   "display_values": [
+    "29",
+    "29",
+    "5",
+    "5"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "A clean rerun of all 48 runs matched with 0 differences.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/matched",
+    "results/rerun.json#/differences"
+   ],
+   "display_values": [
+    "48",
+    "0"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "The authors' code was not run; the models are a separate reimplementation.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": []
+  }
+ ]
+}

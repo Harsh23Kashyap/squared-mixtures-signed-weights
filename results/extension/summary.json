@@ -1,0 +1,67 @@
+{
+ "label": "actual local execution",
+ "source": "results/extension/results.json",
+ "draws_complete": 12,
+ "draws_total": 12,
+ "primary": {
+  "R": -0.7468403107566367,
+  "R_ci95": [
+   -1.227461826985235,
+   -0.28000818110904224
+  ],
+  "bootstrap": {
+   "resamples": 10000,
+   "numpy_seed": 0
+  },
+  "gap_NPC2_minus_MPC2": 0.05200732377777517,
+  "target_R_below_0.5_and_upper_below_0.8": true,
+  "inconclusive": true
+ },
+ "mean_test_ll": {
+  "MPC": -1.9927645230795692,
+  "MPC2": -1.9118690367144204,
+  "NPC2": -1.8598617129366453,
+  "NPC2w": -1.950710202566235
+ },
+ "sd_test_ll": {
+  "MPC": 0.02229468374603814,
+  "MPC2": 0.017386837143282752,
+  "NPC2": 0.019647439944843498,
+  "NPC2w": 0.06088167012439641
+ },
+ "NPC2w_minus_MPC2": {
+  "mean": -0.038841165851814706,
+  "ci95": [
+   -0.06818174338413925,
+   -0.013162307046332734
+  ],
+  "positive_draws": 2
+ },
+ "NPC2_minus_NPC2w": {
+  "mean": 0.09084848962958987,
+  "ci95": [
+   0.05628710551829122,
+   0.12954091955278535
+  ],
+  "positive_draws": 11
+ },
+ "NPC2w_negative_weights_per_draw": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  0,
+  0,
+  1,
+  1,
+  0,
+  0
+ ],
+ "NPC2w_draws_with_zero_negative_weights": 4,
+ "paper_ordering_draws": 11,
+ "runs_at_400_epoch_cap": 8,
+ "seconds_total": 212.07,
+ "seconds_per_run_mean": 4.42
+}

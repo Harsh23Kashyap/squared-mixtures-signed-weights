@@ -1,0 +1,38 @@
+{
+ "label": "actual local execution",
+ "slice": "development (rings, data seed 42, model seeds 0-2, K=4)",
+ "gaps": {
+  "NPC2-MPC": {
+   "per_seed": [
+    0.455049870868393,
+    0.33727823128730705,
+    0.4448149853888528
+   ],
+   "mean": 0.4123810291815176,
+   "sd": 0.06524194133261826
+  },
+  "NPC2-MPC2": {
+   "per_seed": [
+    0.3387978615144853,
+    0.19536625081863912,
+    0.329924856121365
+   ],
+   "mean": 0.2880296561514965,
+   "sd": 0.08037140394498313
+  },
+  "MPC2-MPC": {
+   "per_seed": [
+    0.11625200935390767,
+    0.14191198046866793,
+    0.11489012926748776
+   ],
+   "mean": 0.12435137303002113,
+   "sd": 0.01522316916916908
+  }
+ },
+ "sd_used": 0.08037140394498313,
+ "precision_floor_nats": 0.05,
+ "rule": "n >= (1.96 * sd / floor)^2 for a 95% CI half-width at or under the floor",
+ "n_needed": 10,
+ "ordering_resolved": true
+}

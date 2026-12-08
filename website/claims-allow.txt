@@ -1,0 +1,5 @@
+# Structural numbers in the page text, not study results
+# venue year in "ICLR 2024"
+2024
+# licence version in "CC BY 4.0"
+4.0

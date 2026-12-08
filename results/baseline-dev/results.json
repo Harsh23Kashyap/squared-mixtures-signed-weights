@@ -1,0 +1,114 @@
+{
+ "label": "actual local execution",
+ "slice": "development",
+ "runs": [
+  {
+   "model": "MPC",
+   "K": 4,
+   "dataset": "rings",
+   "data_seed": 42,
+   "model_seed": 0,
+   "n_params": 260,
+   "epochs": 60,
+   "valid_ll": -2.3047784712461112,
+   "test_ll": -2.304309717150476,
+   "seconds": 1.15
+  },
+  {
+   "model": "MPC2",
+   "K": 4,
+   "dataset": "rings",
+   "data_seed": 42,
+   "model_seed": 0,
+   "n_params": 260,
+   "epochs": 60,
+   "valid_ll": -2.18546472831827,
+   "test_ll": -2.188057707796568,
+   "seconds": 0.66
+  },
+  {
+   "model": "NPC2",
+   "K": 4,
+   "dataset": "rings",
+   "data_seed": 42,
+   "model_seed": 0,
+   "n_params": 260,
+   "epochs": 60,
+   "valid_ll": -1.8449869414126767,
+   "test_ll": -1.8492598462820828,
+   "seconds": 0.65
+  },
+  {
+   "model": "MPC",
+   "K": 4,
+   "dataset": "rings",
+   "data_seed": 42,
+   "model_seed": 1,
+   "n_params": 260,
+   "epochs": 60,
+   "valid_ll": -2.2966920185154334,
+   "test_ll": -2.270801994188454,
+   "seconds": 0.7
+  },
+  {
+   "model": "MPC2",
+   "K": 4,
+   "dataset": "rings",
+   "data_seed": 42,
+   "model_seed": 1,
+   "n_params": 260,
+   "epochs": 60,
+   "valid_ll": -2.159970555669385,
+   "test_ll": -2.128890013719786,
+   "seconds": 0.71
+  },
+  {
+   "model": "NPC2",
+   "K": 4,
+   "dataset": "rings",
+   "data_seed": 42,
+   "model_seed": 1,
+   "n_params": 260,
+   "epochs": 60,
+   "valid_ll": -1.9565450838901075,
+   "test_ll": -1.9335237629011468,
+   "seconds": 0.8
+  },
+  {
+   "model": "MPC",
+   "K": 4,
+   "dataset": "rings",
+   "data_seed": 42,
+   "model_seed": 2,
+   "n_params": 260,
+   "epochs": 60,
+   "valid_ll": -2.2960233676054465,
+   "test_ll": -2.294343508869926,
+   "seconds": 0.66
+  },
+  {
+   "model": "MPC2",
+   "K": 4,
+   "dataset": "rings",
+   "data_seed": 42,
+   "model_seed": 2,
+   "n_params": 260,
+   "epochs": 60,
+   "valid_ll": -2.182490340929562,
+   "test_ll": -2.1794533796024385,
+   "seconds": 0.69
+  },
+  {
+   "model": "NPC2",
+   "K": 4,
+   "dataset": "rings",
+   "data_seed": 42,
+   "model_seed": 2,
+   "n_params": 260,
+   "epochs": 60,
+   "valid_ll": -1.8517557471134387,
+   "test_ll": -1.8495285234810734,
+   "seconds": 0.63
+  }
+ ]
+}

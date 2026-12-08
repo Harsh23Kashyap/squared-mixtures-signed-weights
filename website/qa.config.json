@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["squared-mixtures-ledger"],
+  "colorSchemes": ["dark"],
+  "steps": [
+    {"name": "choose draw 1006", "actions": [{"click": "[data-seed='1006']"}], "expect": [{"text": ["#evidence-title", "Draw 1006"]}, {"count": ["#evidence tbody tr", 4]}]},
+    {"name": "compare NPC2 with NPC2-w", "actions": [{"select": ["#model-a", "NPC2"]}, {"select": ["#model-b", "NPC2w"]}], "expect": [{"text": ["#compare-result", "ahead in 11 of 12"]}]},
+    {"name": "open methods", "actions": [{"click": "details summary"}], "expect": [{"visible": "details[open] p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

@@ -1,0 +1,130 @@
+{
+ "pairs": [
+  {
+   "name": "light body text",
+   "fg": "#1f1d1a",
+   "bg": "#f6f4ee",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text",
+   "fg": "#5a554c",
+   "bg": "#f6f4ee",
+   "kind": "text"
+  },
+  {
+   "name": "light accent text",
+   "fg": "#985810",
+   "bg": "#f6f4ee",
+   "kind": "text"
+  },
+  {
+   "name": "light body on sheet",
+   "fg": "#1f1d1a",
+   "bg": "#fffdf8",
+   "kind": "text"
+  },
+  {
+   "name": "light muted on sheet",
+   "fg": "#5a554c",
+   "bg": "#fffdf8",
+   "kind": "text"
+  },
+  {
+   "name": "light accent on sheet",
+   "fg": "#985810",
+   "bg": "#fffdf8",
+   "kind": "text"
+  },
+  {
+   "name": "light rule line",
+   "fg": "#8a8478",
+   "bg": "#f6f4ee",
+   "kind": "ui"
+  },
+  {
+   "name": "light chart dot ink",
+   "fg": "#1f1d1a",
+   "bg": "#fffdf8",
+   "kind": "ui"
+  },
+  {
+   "name": "light chart dot muted",
+   "fg": "#7a7468",
+   "bg": "#fffdf8",
+   "kind": "ui"
+  },
+  {
+   "name": "light chart accent dot",
+   "fg": "#985810",
+   "bg": "#fffdf8",
+   "kind": "ui"
+  },
+  {
+   "name": "light button text",
+   "fg": "#fffdf8",
+   "bg": "#985810",
+   "kind": "text"
+  },
+  {
+   "name": "dark body text",
+   "fg": "#ece8df",
+   "bg": "#1a1815",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text",
+   "fg": "#b3ada1",
+   "bg": "#1a1815",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent text",
+   "fg": "#e3a95e",
+   "bg": "#1a1815",
+   "kind": "text"
+  },
+  {
+   "name": "dark body on sheet",
+   "fg": "#ece8df",
+   "bg": "#24211d",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on sheet",
+   "fg": "#b3ada1",
+   "bg": "#24211d",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent on sheet",
+   "fg": "#e3a95e",
+   "bg": "#24211d",
+   "kind": "text"
+  },
+  {
+   "name": "dark rule line",
+   "fg": "#8f897d",
+   "bg": "#1a1815",
+   "kind": "ui"
+  },
+  {
+   "name": "dark chart dot muted",
+   "fg": "#9a9488",
+   "bg": "#24211d",
+   "kind": "ui"
+  },
+  {
+   "name": "dark chart accent dot",
+   "fg": "#e3a95e",
+   "bg": "#24211d",
+   "kind": "ui"
+  },
+  {
+   "name": "dark button text",
+   "fg": "#1a1815",
+   "bg": "#e3a95e",
+   "kind": "text"
+  }
+ ]
+}

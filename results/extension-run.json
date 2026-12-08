@@ -1,0 +1,16 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- python3 <pkg>/scripts/run_extension_with_receipt.py (wraps environment/.venv/bin/python scripts/run_extension.py)",
+ "started": "2026-12-05T17:54:50Z",
+ "finished": "2026-12-05T17:58:24Z",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/results.json",
+  "results/extension/progress.jsonl",
+  "results/extension/summary.json",
+  "results/receipts/extension.json.gz"
+ ],
+ "receipts": 1,
+ "label": "actual local execution",
+ "primary_result": "inconclusive by the sealed rule: mean NPC2 minus MPC2 gap 0.052 nats is under the 0.1 floor; R = -0.747, 95% CI [-1.227, -0.280], 12 of 12 draws complete"
+}

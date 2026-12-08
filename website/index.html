@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Signed weights in squared mixtures: a check on 2D rings</title>
+  <meta name="description" content="An independent check of where squared subtractive mixtures gain over squared monotonic ones on a 2D rings density, with a draw-by-draw ledger.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Independent study of a probabilistic circuits paper</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. Check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="question">
+        <div class="lead-text">
+          <h1 id="question">Where does a squared subtractive mixture get its edge?</h1>
+          <p>Loconte et al. (ICLR 2024) show that squaring a mixture lets its components take negative weights while the density stays non-negative. On 2D densities at equal parameter count, their squared non-monotonic model NPC² fits better than the squared monotonic MPC² and the plain MPC.</p>
+          <p>NPC² differs from MPC² in two places: signed mixture weights and signed spline coefficients. We asked how much of its lead comes from the signed weights alone.</p>
+          <h2 class="finding-head">Our finding on rings, K&nbsp;=&nbsp;4, 260 parameters per model</h2>
+          <p class="finding">Inconclusive over 12 of 12 data draws. NPC² led MPC² by only 0.052 nats, under the 0.1-nat floor we set before the run, so the split cannot be read.</p>
+          <p class="control">The control, beside it: signed weights alone (our NPC²-w) scored -1.951 mean test log-likelihood against -1.912 for MPC², and beat MPC² in 2 of 12 draws.</p>
+          <p><a class="action" href="#ledger">Inspect the draws behind this</a></p>
+        </div>
+        <aside class="saved-line" aria-labelledby="saved-head">
+          <h2 id="saved-head" class="label">One saved draw, rings, K&nbsp;=&nbsp;4</h2>
+          <div id="saved-example"></div>
+        </aside>
+      </section>
+
+      <section class="half" aria-labelledby="paper-head">
+        <h2 id="paper-head">The paper: squared mixtures on 2D densities</h2>
+        <div class="stack-grid">
+          <div>
+            <h3>What it set out to do</h3>
+            <p>Mixtures usually add components with non-negative weights. The paper asks whether allowing subtraction makes a mixture more expressive per parameter, and how to keep such a model a valid, tractable density.</p>
+          </div>
+          <div>
+            <h3>Method in plain terms</h3>
+            <p>Take a mixture whose weights may be negative and square it. The square is never negative, and because the model is a circuit, the normalising constant can be computed exactly. NPC² squares a mixture with signed weights and signed spline inputs; MPC² squares one with non-negative parts only; MPC is the plain, unsquared mixture.</p>
+          </div>
+          <div>
+            <h3>What it reported on 2D sets</h3>
+            <p>In its appendix figure for rings, cosine, funnel and banana, NPC² reaches higher test log-likelihood than MPC² and MPC at equal parameters. The paper gives this as a plot, without a numeric table.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="half" aria-labelledby="repro-head">
+        <h2 id="repro-head">Our reproduction: rings, K&nbsp;=&nbsp;4, 12 data draws</h2>
+        <p>We wrote a separate implementation of MPC, MPC² and NPC² with quadratic spline inputs and trained each at 260 parameters. The authors' code was not run; the models are a separate reimplementation.</p>
+        <p>The paper's ordering NPC² &gt; MPC² &gt; MPC held in 11 of 12 draws. Mean test log-likelihood: MPC -1.993, MPC² -1.912, NPC² -1.860. How close we came: the ordering matches; the gap sizes are not compared with the plot, because there is no released table and our log-likelihood is in standardized coordinates.</p>
+      </section>
+
+      <section class="half" aria-labelledby="ext-head">
+        <h2 id="ext-head">Our extension: signed weights without signed splines, rings, K&nbsp;=&nbsp;4</h2>
+        <p>NPC²-w keeps the signed mixture weights of NPC² but forces its spline coefficients to be non-negative, so it sits between MPC² and NPC². The sealed endpoint is R, the fraction of the MPC² to NPC² gap that NPC²-w recovers.</p>
+        <dl class="pair-list">
+          <dt>Primary result</dt><dd>Inconclusive: the NPC² minus MPC² gap was 0.052 nats, under the 0.1-nat floor, over 12 of 12 draws</dd>
+          <dt>R</dt><dd>-0.747, 95% bootstrap interval [-1.227, -0.280]; not read as support because of the floor</dd>
+          <dt>NPC²-w minus MPC²</dt><dd>-0.039 nats, 95% interval [-0.068, -0.013]; NPC²-w ahead in 2 of 12 draws</dd>
+          <dt>NPC² minus NPC²-w</dt><dd>NPC² ahead in 11 of 12 draws, by a mean 0.091 nats</dd>
+          <dt>Subtraction used</dt><dd>NPC²-w ended with 0 negative weights in 4 of 12 draws</dd>
+          <dt>Training cap</dt><dd>8 of 48 runs hit the 400-epoch cap, so some models may be undertrained</dd>
+        </dl>
+        <p>In this setup, adding signed weights alone to MPC² lowered test log-likelihood. That may reflect how signed weights train from our start rather than what they can represent; larger K and longer training are unrun.</p>
+      </section>
+
+      <section id="ledger" class="ledger" aria-labelledby="ledger-head" tabindex="-1">
+        <h2 id="ledger-head">Draw ledger: rings, K&nbsp;=&nbsp;4, all 12 data draws</h2>
+        <p class="note">Each row is one data draw. The margin mark is + when NPC²-w beat MPC² on that draw and - when it did not. Per-draw values come from the validated run results.</p>
+        <div class="ledger-grid">
+          <div class="ledger-left">
+            <div class="playbar">
+              <button id="play" type="button">Step through draws</button>
+              <button id="pause" type="button">Pause</button>
+              <span id="playstate" class="label" aria-live="polite">paused</span>
+            </div>
+            <div id="draw-list" class="draw-list" role="group" aria-label="Choose a data draw"></div>
+          </div>
+          <div class="ledger-right">
+            <figure class="chart">
+              <div class="scroll-region" role="region" aria-label="Test log-likelihood per draw" tabindex="0">
+                <svg id="chart" role="img" aria-labelledby="chart-cap"></svg>
+              </div>
+              <figcaption id="chart-cap">Test log-likelihood per model on each of 12 rings draws (higher is better). Open circle MPC, square MPC², triangle NPC², diamond NPC²-w.</figcaption>
+            </figure>
+            <div class="sheet" aria-live="polite">
+              <h3 id="evidence-title">Draw</h3>
+              <div class="scroll-region" role="region" aria-label="Evidence for the selected draw" tabindex="0">
+                <table id="evidence"></table>
+              </div>
+            </div>
+            <div class="sheet compare">
+              <h3>Compare two models on this draw</h3>
+              <div class="compare-row">
+                <label>First model <select id="model-a"></select></label>
+                <label>Second model <select id="model-b"></select></label>
+              </div>
+              <p id="compare-result"></p>
+              <button id="export" type="button">Export this comparison</button>
+              <p class="note">The file carries the data hash and claim ids; <code>tools/check_export.py</code> recomputes it from the saved data.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="disclosures" aria-labelledby="more-head">
+        <h2 id="more-head">Methods, limits and sources</h2>
+        <details>
+          <summary>Methods</summary>
+          <p>One data set (rings), one K, one learning rate, 12 data draws, every model at 260 parameters. Test log-likelihood is measured on held-out points in standardized coordinates. The protocol and code were sealed before the extension ran; the 0.1-nat floor on the NPC² over MPC² gap was set in that protocol.</p>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <p>The setting is small: one data set and one K, and 8 of 48 runs hit the 400-epoch cap. The data split is a seeded permutation, not the paper's split. Absolute log-likelihoods are not comparable with the paper's because the Jacobian of the standardization is left out. The authors' code was not run.</p>
+        </details>
+        <details>
+          <summary>Evidence</summary>
+          <p>A separate validator passed 29 of 29 checks and rejected 5 of 5 planted corruptions. A clean rerun of all 48 runs matched with 0 differences. The rerun used the same locked environment, not a fresh build.</p>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <p>Paper: Loconte, Sladek, Mengel, Trapp, Solin, Gillis and Vergari, <a href="https://arxiv.org/abs/2310.00724">Subtractive Mixture Models via Squaring: Representation and Learning</a>, ICLR 2024. Code consulted for configuration and data generators: <a href="https://github.com/april-tools/squared-npcs">april-tools/squared-npcs</a>, GNU GPL. Design review used the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Subtractive Mixture Models via Squaring: Representation and Learning; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
