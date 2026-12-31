@@ -1,5 +1,7 @@
 # Signed weights or signed splines in squared mixtures: a 2D check
 
+[Study website](https://harsh23kashyap.github.io/squared-mixtures-signed-weights/)
+
 This project reimplements one experiment from Loconte et al., Subtractive Mixture Models via Squaring: Representation and Learning (ICLR 2024, arXiv 2310.00724v3), and adds one variant to ask where the gain of squared mixtures with signed parameters comes from.
 
 ## Question
