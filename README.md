@@ -75,7 +75,7 @@ npm run preview
 
 Our code is under the GNU GPL v3 (LICENSE), because the data generators in src/smm2d.py follow GPL-3.0 code from april-tools/squared-npcs at 6074a44. See THIRD_PARTY_NOTICES.md and DATA_AND_LICENSES.md.
 
-This is an independent project. It was written with AI assistance and checked by the author. It is not affiliated with or endorsed by the paper's authors or their institutions.
+This is an independent project. It is not affiliated with or endorsed by the paper's authors or their institutions.
 
 ## Running the scripts from this repository
 
