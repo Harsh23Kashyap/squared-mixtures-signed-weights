@@ -34,12 +34,12 @@
       <section class="lead" aria-labelledby="question">
         <div class="lead-text">
           <h1 id="question">Where does a squared subtractive mixture get its edge?</h1>
-          <p>Loconte et al. (ICLR 2024) show that squaring a mixture lets its components take negative weights while the density stays non-negative. On 2D densities at equal parameter count, their squared non-monotonic model NPC² fits better than the squared monotonic MPC² and the plain MPC.</p>
-          <p>NPC² differs from MPC² in two places: signed mixture weights and signed spline coefficients. We asked how much of its lead comes from the signed weights alone.</p>
-          <h2 class="finding-head">Our finding on rings, K&nbsp;=&nbsp;4, 260 parameters per model</h2>
-          <p class="finding">Inconclusive over 12 of 12 data draws. NPC² led MPC² by only 0.052 nats, under the 0.1-nat floor we set before the run, so the split cannot be read.</p>
-          <p class="control">The control, beside it: signed weights alone (our NPC²-w) scored -1.951 mean test log-likelihood against -1.912 for MPC², and beat MPC² in 2 of 12 draws.</p>
-          <p><a class="action" href="#ledger">Inspect the draws behind this</a></p>
+          <p class="finding">Adding signed weights alone lowered mean test log-likelihood by <strong>0.039 nats</strong> across 12 draws. The full model’s lead was too small to determine how much came from the weights.</p>
+          <p><a class="action" href="#ledger">Compare models on a saved draw</a></p>
+          <details>
+            <summary>See the model comparison and the cutoff</summary>
+            <p>NPC² combines signed weights with signed spline coefficients. Its mean lead over MPC² was 0.052 nats, below the 0.1-nat cutoff set before the run. The weights-only variant beat MPC² in 2 of 12 draws.</p>
+          </details>
         </div>
         <aside class="saved-line" aria-labelledby="saved-head">
           <h2 id="saved-head" class="label">One saved draw, rings, K&nbsp;=&nbsp;4</h2>
